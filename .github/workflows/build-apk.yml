@@ -2,16 +2,6 @@ name: Build APK
 
 on:
   workflow_dispatch:
-    inputs:
-      url:
-        description: 'Website URL'
-        required: true
-      appName:
-        description: 'App Name'
-        required: true
-      pkg:
-        description: 'Package Name'
-        required: true
 
 jobs:
   build:
@@ -27,6 +17,11 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.4
 
       - name: Build APK
         run: gradle assembleDebug --no-daemon
