@@ -32,9 +32,7 @@ jobs:
 
       - name: Inject Config
         run: |
-          mkdir -p app/src/main/java/com/saya/app
           sed -i "s|https://inquisitive-cranachan-3e8002.netlify.app|${{ github.event.inputs.url }}|g" app/src/main/java/com/saya/app/MainActivity.java
-          sed -i "s|com.saya.app|${{ github.event.inputs.pkg }}|g" app/build.gradle
           sed -i "s|Aplikasi Saya|${{ github.event.inputs.appName }}|g" app/src/main/res/values/strings.xml
 
       - name: Build APK
